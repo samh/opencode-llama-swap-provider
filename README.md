@@ -3,15 +3,38 @@
 An OpenCode V2 server plugin that discovers model definitions from llama-swap
 and uses OpenCode's native OpenAI-compatible Responses runtime.
 
+## Installation
+
+Install directly from GitHub using OpenCode's plugin manager:
+
+```sh
+opencode plugin add github:samh/opencode-llama-swap-provider
+```
+
+This keeps the installed revision until you manually update it:
+
+```sh
+opencode plugin check
+opencode plugin update
+```
+
+Alternatively, follow the main branch automatically:
+
+```sh
+opencode plugin add github:samh/opencode-llama-swap-provider#main
+```
+
+OpenCode checks for updates on startup and every 24 hours.
+
 ## Configuration
 
-Install dependencies with `npm install`, then add the local package to your
-OpenCode configuration:
+Edit the installed plugin entry in `~/.config/opencode/opencode.jsonc` to
+include your llama-swap endpoint and any optional settings:
 
 ```jsonc
 {
   "plugins": [{
-    "package": "/absolute/path/to/opencode-llama-swap-provider",
+    "package": "github:samh/opencode-llama-swap-provider",
     "options": {
       "baseURL": "http://localhost:8001/v1",
       "refreshInterval": 60,
@@ -21,6 +44,8 @@ OpenCode configuration:
   }]
 }
 ```
+
+Use the `#main` suffix in `package` if you chose automatic updates.
 
 `baseURL` can also be supplied through `LLAMA_SWAP_BASE_URL`. The refresh
 interval is in seconds. The last successful catalogue remains available during
@@ -62,6 +87,9 @@ Backends without telemetry continue normally. Set the plugin option
 `"progress": false` to disable progress monitoring and the request flag.
 
 ## Development
+
+For local development, clone the repository, run `npm install`, and use the
+absolute path to the checkout as the plugin's `package` value.
 
 ```sh
 npm run typecheck
