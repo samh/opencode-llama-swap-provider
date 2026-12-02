@@ -4,8 +4,10 @@
     "module": "NodeNext",
     "strict": true,
     "allowImportingTsExtensions": true,
+    "jsx": "preserve",
+    "jsxImportSource": "@opentui/solid",
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["*.ts"]
+  "include": ["*.ts", "*.tsx"]
 }

@@ -1,5 +1,6 @@
 import { Integration, Model, Plugin, Provider } from "@opencode/plugin";
 import { parseCatalogue } from "./models.ts";
+import { registerProgress } from "./progress.ts";
 
 export default Plugin.define({
   id: "llama-swap.discovery",
@@ -38,6 +39,7 @@ export default Plugin.define({
     let refreshing = false;
     let pending = false;
     const controller = new AbortController();
+    if (ctx.options.progress !== false) await registerProgress(ctx, endpoint, controller.signal);
     async function refresh() {
       if (stopped) return;
       if (refreshing) {
@@ -98,6 +100,7 @@ export default Plugin.define({
           activation: "enabled",
           integrationID,
           package: "@opencode/ai/providers/openai-compatible/responses",
+          ...(ctx.options.progress === false ? {} : { body: { return_progress: true } }),
           settings: {
             baseURL: endpoint,
             ...(sourceConnection?.type === "credential" ? {} : { apiKey: apiKey || false }),

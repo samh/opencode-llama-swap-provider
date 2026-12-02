@@ -52,6 +52,15 @@ their server-defined behaviour and have no effort variants.
 Output limits use `meta.llamaswap.maxOutputTokens` or `max_output_tokens` when
 available; otherwise the configured fallback is capped at half the context.
 
+### Progress display
+
+The TUI shows model loading status from llama-swap's `/api/events` feed and
+prompt processing progress from Responses SSE telemetry alongside the prompt
+footer. Prompt progress excludes cached tokens and includes an ETA when
+available. The display clears when generation begins or the request ends.
+Backends without telemetry continue normally. Set the plugin option
+`"progress": false` to disable progress monitoring and the request flag.
+
 ## Development
 
 ```sh
