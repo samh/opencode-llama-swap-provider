@@ -22,9 +22,26 @@ OpenCode configuration:
 }
 ```
 
-`baseURL` and optional `apiKey` can also be supplied through
-`LLAMA_SWAP_BASE_URL` and `LLAMA_SWAP_API_KEY`. The refresh interval is in
-seconds. The last successful catalogue remains available during fetch failures.
+`baseURL` can also be supplied through `LLAMA_SWAP_BASE_URL`. The refresh
+interval is in seconds. The last successful catalogue remains available during
+fetch failures for the same connection.
+
+### Authentication
+
+For authenticated servers, use `/connect` and select **llama-swap**, or run
+`opencode auth login llama-swap --method key`. OpenCode manages the saved
+credential and active account. The catalogue refreshes when accounts change.
+
+Credentials are selected in this order:
+
+1. Active saved OpenCode account.
+2. `LLAMA_SWAP_API_KEY` in the OpenCode server environment.
+3. Optional `apiKey` plugin option (supports OpenCode config substitutions,
+   such as `{file:~/.secrets/llama-swap-key}`).
+4. No authentication if none of the above is supplied.
+
+For unauthenticated servers, omit `apiKey` or leave it empty. No login is
+required.
 
 The plugin selects primary text-generating models with advertised tool support
 and explicitly selected text aliases. It uses public context and modality
